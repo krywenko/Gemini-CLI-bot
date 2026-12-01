@@ -7,7 +7,7 @@ will work on Linux, Apple, Windows  and openwrt
  Image of server mode and client  running side by side 
 
  ![Project Screenshot] (https://github.com/krywenko/Gemini-CLI-bot/blob/main/Screenshot_20261201_075705.png)
-``
+```
 Gemibot - Gemini Interactions API CLI, Multi-User LAN Chat & Stream Monitor
 
 CLI SWITCHES:
@@ -47,4 +47,4 @@ CONFIG.INI KEYS ([Gemini]):
   memory_file, auto_summarize (1/0), exec_dir, exec_mode (sandbox/system),
   max_exec_steps, watch_files (comma-separated), watch_interval_ms, watch_silent (1/0),
   watch_prompt, connect_timeout, timeout, max_retries, retry_delay_ms
-``
+```

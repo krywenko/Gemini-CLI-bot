@@ -6,5 +6,5 @@ simply  run make to compile in linux
 will work on Linux, Apple, Windows  and openwrt
  Image of server mode and client  running side by side 
 
- ![Project Screenshot]([https://github.com/krywenko/Gemini-CLI-bot/blob/main/Screenshot_20261201_075705.png])
+ ![Project Screenshot] [https://github.com/krywenko/Gemini-CLI-bot/blob/main/Screenshot_20261201_075705.png]
 

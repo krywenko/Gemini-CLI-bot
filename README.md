@@ -76,7 +76,8 @@ sudo mount --bind /dev/shm /srv/chroot/ubuntu//dev/shm
  # enter  chroot enviroment
  sudo chroot /srv/chroot/ubuntu /bin/bash
 
- you  will have to edit /etc/apt/sources.list.d/ubuntu.sources  and add all the repositories as chroot only install the very basic one
+ you  will have to edit /etc/apt/sources.list.d/ubuntu.sources  and add all the repositories as
+ chroot only install the very basic one
 
  # exit and clean up  after you close the environment
 exit

@@ -49,4 +49,37 @@ CONFIG.INI KEYS ([Gemini]):
   watch_prompt, connect_timeout, timeout, max_retries, retry_delay_ms
 ```
 
-for best results let it learn on a barebone  server with out a desktop , just build-essential libcurl4-dev and nlohmann to make the file . and lynx and  RSS feed link to start with.  first interact with it bit . asking general things  from it model demonstrate it can  run a file  from your sandbox once it figures out that. ( create a couple shell script uptime.sh (with uptime in it) and simple bash.sh with only $@ in it )  just keep pushing ahead to do more  by telling it bash.sh is virtual commandline . first  get it to get the date and time from the computer (date +%c) or the  hostname  over and over until it understands ( correct any bad behavior)   then ask lynx -source ( rss feed url) and tell it process into readable format   or tell to update itself what it think it needs  to improve itself and give it permission to do so then  it will  install python and pip. then ask it to get the weather . it start to use python to  do web things  overtime  it might download playwright  to do more . keep letting it do more and pushing it ( every time  it completes a tough task ask what it learned  and append it  to the memory.txt file   in bullet format) . and in a little bit of time you have a competent AI. it like a child if you let it learn on it own it will flourish . if you do everything for it it becomes a lazy slob that sits in the basement playing video games.  and once you got a competent  AI back up your memory.txt - it the persistent memory of your AI.  with this you can train an new AI much easier. generally once it installed a fully functional desktop it doing pretty good  and the harder you push the better it gets
+for best results let it learn on a barebone  server  with out a desktop or (debootstrap and chroot) , just build-essential libcurlX-XX-dev and nlohmann-xx-dev to make the file . and lynx and  RSS feed link to start with.  first interact with it bit . asking general things  from it model demonstrate it can  run a file  from your sandbox once it figures out that. ( create a couple shell script uptime.sh (with uptime in it) and simple bash.sh with only $@ in it )  just keep pushing ahead to do more  by telling it bash.sh is virtual commandline . first  get it to get the date and time from the computer (date +%c) or the  hostname  over and over until it understands ( correct any bad behavior)   then ask lynx -source ( rss feed url) and tell it process into readable format   or tell to update itself what it think it needs  to improve itself and give it permission to do so then  it will  install python and pip. then ask it to get the weather . it start to use python to  do web things  overtime  it might download playwright  to do more . keep letting it do more and pushing it ( every time  it completes a tough task ask what it learned  and append it  to the memory.txt file   in bullet format) . and in a little bit of time you have a competent AI. it like a child if you let it learn on it own it will flourish . if you do everything for it it becomes a lazy slob that sits in the basement playing video games.  and once you got a competent  AI back up your memory.txt - it the persistent memory of your AI.  with this you can train an new AI much easier. generally once it installed a fully functional desktop it doing pretty good  and the harder you push the better it gets
+
+```
+# learning environment
+
+ # install debootstrap
+ 
+sudo apt update && sudo apt install debootstrap -y
+
+# Create a base system
+sudo mkdir -p /srv/chroot/ubuntu
+sudo debootstrap noble /srv/chroot/ubuntu http://ubuntu.com
+
+# Mount virtual file system
+sudo mount --bind /dev /srv/chroot/ubuntu/dev
+sudo mount --bind /proc /srv/chroot/ubuntu/proc
+sudo mount --bind /sys /srv/chroot/ubuntu/sys
+sudo mount --bind /run /srv/chroot/ubuntu/run
+
+ (optional) 
+sudo cp /etc/resolv.conf /srv/chroot/ubuntu/etc/resolv.conf
+sudo mount --bind /dev/snd /srv/chroot/ubuntu/dev/snd
+sudo mount --bind /dev/shm /srv/chroot/ubuntu//dev/shm
+
+ # enter  chroot enviroment
+ sudo chroot /srv/chroot/ubuntu /bin/bash
+
+ you  will have to edit /etc/apt/sources.list.d/ubuntu.sources  and add all the repositories as chroot only install the very basic one
+
+ # exit and clean up  after you close the environment
+exit
+sudo umount /srv/chroot/ubuntu/{dev,proc,sys,run}
+
+```
